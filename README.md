@@ -1,4 +1,4 @@
-# claude-code-statusline
+# claude-hud
 
 A rich, colored status bar for [Claude Code](https://claude.ai/code) showing model, project, cost, context usage, git state, tool stats, and more — all in one line.
 
