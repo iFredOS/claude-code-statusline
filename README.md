@@ -11,7 +11,6 @@ A rich, colored 2-line HUD for [Claude Code](https://claude.ai/code) — model t
 🧠 26% [██░░░░░░░░] ⏱ 132h  │  🔧 91% (84)  │  💾 97%
 ```
 
-![screenshot](screenshots/Screenshot%202026-04-10%20194239.png)
 
 ## What each section means
 
