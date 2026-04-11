@@ -29,10 +29,13 @@ ELAPSED=$(( NOW_S - LAST_RENDER ))
 SKIP_JSONL=0
 [ "$ELAPSED" -lt 2 ] && SKIP_JSONL=1
 
-# ── Single-pass JSON parse ────────────────────────────────────────────────────
+# ── JSON parse ───────────────────────────────────────────────────────────────
+# transcript_path extracted separately — Windows backslashes in @tsv get doubled,
+# which shifts all subsequent numeric fields and breaks seven_day parsing.
+TRANSCRIPT_PATH=$(printf '%s' "$input" | jq -r '.transcript_path // ""')
 IFS=$'\t' read -r MODEL CURRENT_DIR COST CTX_PCT CTX_TOKENS CTX_SIZE \
                    ADDED REMOVED WALL_MS SESSION_ID \
-                   TRANSCRIPT_PATH FIVE_HR_PCT FIVE_HR_RESETS SEVEN_DAY_PCT < <(
+                   FIVE_HR_PCT FIVE_HR_RESETS SEVEN_DAY_PCT < <(
   printf '%s' "$input" | jq -r '[
     .model.display_name // "Unknown",
     .workspace.current_dir // "",
@@ -44,11 +47,10 @@ IFS=$'\t' read -r MODEL CURRENT_DIR COST CTX_PCT CTX_TOKENS CTX_SIZE \
     .cost.total_lines_removed // 0,
     .cost.total_duration_ms // 0,
     .session_id // "",
-    .transcript_path // "",
     (.rate_limits.five_hour.used_percentage // 0),
     (.rate_limits.five_hour.resets_at // 0),
     (.rate_limits.seven_day.used_percentage // 0)
-  ] | @tsv'
+  ] | @tsv' | tr -d '\r'
 )
 
 # ── ANSI Colors ───────────────────────────────────────────────────────────────
