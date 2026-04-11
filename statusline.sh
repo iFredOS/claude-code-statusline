@@ -1,4 +1,5 @@
 #!/bin/bash
+VERSION="1.1.0"
 input=$(cat)
 
 # --- Parse JSON ---
@@ -205,5 +206,8 @@ fi
 # --- Project name (handle both / and \ path separators) ---
 PROJECT=$(echo "$CURRENT_DIR" | awk -F'\\\\' '{print $NF}' | awk -F'/' '{print $NF}')
 
-# --- Assemble status line ---
-echo -e "${BOLD}${MODEL_COLOR}${MODEL_ICON} ${MODEL}${RESET}${SEP}📁 ${MAGENTA}${PROJECT}${RESET}${GIT_STR}${SEP}💰 ${COST_COLOR}CA\$${COST_FMT}${RESET}${BURN_STR}${SEP}🧠 ${CTX_COLOR}${CTX_INT}%${RESET} ${DIM}[${CTX_COLOR}${BAR}${RESET}${DIM}]${RESET}${VEL_STR}${COMPACT_STR}${SEP}✏️  ${LINES_STR}${SEP}🔧 ${TOOL_COLOR}${SUCCESS:-?}%${RESET}${CACHE_STR}${MULTI_STR}${TIP_STR}"
+# --- Assemble status line (2 lines) ---
+# Line 1: identity + navigation
+echo -e "${BOLD}${MODEL_COLOR}${MODEL_ICON} ${MODEL}${RESET}${SEP}📁 ${MAGENTA}${PROJECT}${RESET}${GIT_STR}${SEP}💰 ${COST_COLOR}CA\$${COST_FMT}${RESET}${BURN_STR}${SEP}✏️  ${LINES_STR}"
+# Line 2: session health
+echo -e "🧠 ${CTX_COLOR}${CTX_INT}%${RESET} ${DIM}[${CTX_COLOR}${BAR}${RESET}${DIM}]${RESET}${VEL_STR}${COMPACT_STR}${TOOL_STR}${CACHE_STR}${MULTI_STR}${TIP_STR}"
