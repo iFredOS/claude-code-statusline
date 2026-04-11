@@ -1,6 +1,6 @@
 # cc-hud
 
-![version](https://img.shields.io/badge/version-1.3.0-blue)
+![version](https://img.shields.io/badge/version-1.3.1-blue)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
@@ -80,6 +80,9 @@ Copy `statusline.sh` to `~/.claude/statusline.sh`, then add to `~/.claude/settin
 On Windows, use the Git Bash path format: `bash /c/Users/YourName/.claude/statusline.sh`
 
 ## Changelog
+
+### v1.3.1
+- **Fix `📅` 7-day widget on Windows:** `transcript_path` backslashes in `@tsv` doubled, shifting numeric fields; last field also had a trailing `\r` from Windows CRLF. Fixed by extracting `transcript_path` separately and piping through `tr -d '\r'`.
 
 ### v1.3.0
 - **Rate-limit timers:** block timer (`⧗`) now uses `rate_limits.five_hour.resets_at` from payload — exact countdown, no JSONL inference
