@@ -333,7 +333,8 @@ if [ -n "$WT_SESSION" ] || \
 fi
 
 # ── Terminal-width-aware line 1 (drop widgets when narrow) ────────────────────
-TERM_WIDTH=${COLUMNS:-$(tput cols 2>/dev/null || echo 120)}
+TERM_WIDTH=${COLUMNS:-$(tput cols 2>/dev/null || stty size </dev/tty 2>/dev/null | awk '{print $2}')}
+[ -z "${TERM_WIDTH}" ] || ! [ "${TERM_WIDTH}" -gt 0 ] 2>/dev/null && TERM_WIDTH=80
 if [ "${TERM_WIDTH:-120}" -lt 100 ] 2>/dev/null; then
   BURN_STR=""; LINES_STR=""; MCP_STR=""; AGENT_STR=""
 fi
