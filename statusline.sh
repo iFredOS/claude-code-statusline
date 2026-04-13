@@ -361,7 +361,7 @@ fi
 
 # ── Assemble output ───────────────────────────────────────────────────────────
 # Line 1: identity + navigation
-echo -e "${BOLD}${MODEL_COLOR}${MODEL_ICON} ${MODEL}${RESET}${SEP}${OSC8_OPEN}📁 ${MAGENTA}${PROJECT_PATH}${RESET}${OSC8_CLOSE}${GIT_STR}${SEP}💰 ${COST_COLOR}CA\$${COST_FMT}${RESET}${BURN_STR}"
+echo -e "${BOLD}${MODEL_COLOR}${MODEL_ICON} ${MODEL}${RESET}${SEP}${MAGENTA}${OSC8_OPEN}📁 ${PROJECT_PATH}${OSC8_CLOSE}${RESET}${GIT_STR}${SEP}💰 ${COST_COLOR}CA\$${COST_FMT}${RESET}${BURN_STR}"
 # Line 2: session health
 echo -e "🧠 ${CTX_COLOR}${CTX_INT}%${RESET}${PEAK_STR} ${DIM}[${CTX_COLOR}${BAR}${RESET}${DIM}]${RESET}${COMPACT_STR}${LINES_STR}${TOOL_STR}${CACHE_STR}${MCP_STR}${AGENT_STR}${MULTI_STR}${TIP_STR}"
 # Line 3: timers + rate limits (only rendered when at least one is available)
