@@ -1,6 +1,6 @@
 # cc-hud
 
-![version](https://img.shields.io/badge/version-1.3.1-blue)
+![version](https://img.shields.io/badge/version-1.3.2-blue)
 ![platform](https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey)
 ![license](https://img.shields.io/badge/license-MIT-green)
 
@@ -80,6 +80,10 @@ Copy `statusline.sh` to `~/.claude/statusline.sh`, then add to `~/.claude/settin
 On Windows, use the Git Bash path format: `bash /c/Users/YourName/.claude/statusline.sh`
 
 ## Changelog
+
+### v1.3.2
+- **Fix path showing `033[0m` as literal text (Windows Terminal, iTerm2):** OSC8 ST terminator (`ESC\`) caused a backslash collision with adjacent escape codes via `echo -e`; switched to BEL (`\007`) terminator.
+- **Fix terminal width detection on macOS:** `stty size </dev/tty` fallback ensures correct width is detected even in a piped subprocess; conservative hard fallback changed from 120 → 80 columns.
 
 ### v1.3.1
 - **Fix `📅` 7-day widget on Windows:** `transcript_path` backslashes in `@tsv` doubled, shifting numeric fields; last field also had a trailing `\r` from Windows CRLF. Fixed by extracting `transcript_path` separately and piping through `tr -d '\r'`.
