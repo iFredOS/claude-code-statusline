@@ -328,8 +328,8 @@ if [ -n "$WT_SESSION" ] || \
    [ "$TERM_PROGRAM" = "iTerm.app" ] || \
    [ "$TERM_PROGRAM" = "vscode" ]; then
   FILE_URI="file://$NORM_DIR"
-  OSC8_OPEN="\033]8;;${FILE_URI}\033\\"
-  OSC8_CLOSE="\033]8;;\033\\"
+  OSC8_OPEN="\033]8;;${FILE_URI}\007"
+  OSC8_CLOSE="\033]8;;\007"
 fi
 
 # ── Terminal-width-aware line 1 (drop widgets when narrow) ────────────────────
